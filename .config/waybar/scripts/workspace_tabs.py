@@ -10,17 +10,65 @@ import html
 MAX_TITLE_LEN = 15
 
 APP_ICONS = {
-    "firefox": "",
-    "alacritty": "",
-    "fuzzel": "",
-    "thunar": "󰉋",
-    "spacefm": "󰉋",
-    "vscodium": "󰨞",
-    "zed": "󰨞",
-    "octoxbps": "󰏖",
-    "btop": "󰓅",
-    "default": "󰖲"
+    # browsers / terminals
+    "firefox": "\uf269",
+    "alacritty": "\ue795",
+    "foot": "\ue795",
+    "footclient": "\ue795",
+    "fuzzel": "\uf002",
+    # files
+    "thunar": "\U000f024b",
+    "spacefm": "\U000f024b",
+    # editors
+    "vscodium": "\U000f0a1e",
+    "codium": "\U000f0a1e",
+    "dev.zed.zed": "\U000f140b",
+    "zed": "\U000f140b",
+    "nvim": "\ue6ae",
+    # chat / media
+    "vesktop": "\U000f066f",
+    "discord": "\U000f066f",
+    "dev.vencord.vesktop": "\U000f066f",
+    "slack": "\U000f04b1",
+    "com.slack.slack": "\U000f04b1",
+    "spotify": "\U000f04c7",
+    "com.spotify.client": "\U000f04c7",
+    "mpv": "\U000f040a",
+    "com.obsproject.studio": "\U000f044b",
+    "obs": "\U000f044b",
+    "shotcut": "\U000f0231",
+    "org.shotcut.shotcut": "\U000f0231",
+    "org.kde.kolourpaint": "\U000f03d8",
+    # documents
+    "org.pwmt.zathura": "\U000f0226",
+    "zathura": "\U000f0226",
+    "libreoffice-writer": "\U000f0219",
+    "libreoffice-calc": "\U000f021b",
+    "libreoffice-impress": "\U000f0227",
+    "libreoffice": "\U000f0219",
+    "soffice": "\U000f0219",
+    # misc
+    "org.prismlauncher.prismlauncher": "\U000f0373",
+    "prismlauncher": "\U000f0373",
+    "minecraft": "\U000f0373",
+    "blueman-manager": "\U000f00af",
+    "quartus": "\U000f061a",
+    "octoxbps": "\U000f03d6",
+    "btop": "\U000f04c5",
+    "default": "\U000f05b2",
 }
+
+def icon_for(appid):
+    """Exact match, then reverse-DNS tail (dev.zed.Zed -> zed), then prefix (libreoffice-*)."""
+    if appid in APP_ICONS:
+        return APP_ICONS[appid]
+    tail = appid.rsplit(".", 1)[-1]
+    if tail in APP_ICONS:
+        return APP_ICONS[tail]
+    for key, icon in APP_ICONS.items():
+        if appid.startswith(key):
+            return icon
+    return APP_ICONS["default"]
 
 def get_socket_path():
     runtime_dir = os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
@@ -44,7 +92,7 @@ def render_client_tabs(data):
 
     for c in visible:
         appid = (c.get("appid") or "").lower()
-        icon = APP_ICONS.get(appid, APP_ICONS["default"])
+        icon = icon_for(appid)
         raw_title = c.get("title") or appid or "Window"
 
         if len(raw_title) > MAX_TITLE_LEN:
@@ -61,8 +109,6 @@ def render_client_tabs(data):
         else:
             spans.append(f"<span background='#2d2021' color='#b5a8a2'>  {icon}  {escaped_title}  </span>")
             tooltip_lines.append(f"• {icon} {raw_title}")
-
-    tooltip_lines.append("\nLeft-click: Cycle focus\nMiddle-click: Close window")
     text = " ".join(spans)
     return {"text": text, "tooltip": "\n".join(tooltip_lines), "class": "tabs"}
 

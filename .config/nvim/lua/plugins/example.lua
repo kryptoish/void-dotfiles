@@ -76,6 +76,26 @@ return {
     },
   },
 
+  {
+    "saghen/blink.cmp",
+    optional = true,
+    opts = {
+      completion = {
+        list = {
+          selection = {
+            preselect = false,
+          },
+        },
+      },
+    },
+  },
+
+  "lervag/vimtex",
+  lazy = false,
+  init = function()
+    vim.g.vimtex_view_method = "zathura"
+  end,
+
   -- add tsserver and setup with typescript.nvim instead of lspconfig
   {
     "neovim/nvim-lspconfig",

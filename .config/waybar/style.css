@@ -77,6 +77,7 @@ tooltip label {
 
 /* Right side: plain text sections, no boxes */
 #cpu,
+#custom-memory,
 #pulseaudio,
 #tray,
 #bluetooth,
@@ -88,6 +89,7 @@ tooltip label {
 }
 
 /* Thin divider between each right-side section */
+#custom-memory,
 #pulseaudio,
 #tray,
 #bluetooth,
@@ -98,6 +100,7 @@ tooltip label {
 }
 
 #cpu:hover,
+#custom-memory:hover,
 #pulseaudio:hover,
 #bluetooth:hover,
 #battery:hover,
@@ -109,6 +112,12 @@ tooltip label {
 #cpu {
     font-family: "JetBrainsMono Nerd Font", monospace;
     color: #9ec6eb;
+}
+
+/* RAM usage */
+#custom-memory {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    color: #c8aee8;
 }
 
 /* Bluetooth States */

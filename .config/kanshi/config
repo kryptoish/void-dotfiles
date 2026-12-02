@@ -1,0 +1,12 @@
+# Laptop alone
+profile undocked {
+	output eDP-1 enable position 0,0
+}
+
+# Any external monitor plugged in: external on top, laptop panel below it.
+# The script works out the positions from the external's actual resolution.
+profile docked {
+	output eDP-1 enable
+	output * enable
+	exec ~/.config/kanshi/stack-external.py
+}

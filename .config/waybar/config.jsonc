@@ -13,6 +13,7 @@
     ],
     "modules-right": [
         "cpu",
+        "custom/memory",
         "pulseaudio",
         "tray",
         "bluetooth",
@@ -47,6 +48,12 @@
         "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
         "tooltip": true,
         "on-click": "/home/krish/.config/waybar/scripts/toggle_btop.sh"
+    },
+
+    "custom/memory": {
+        "exec": "/home/krish/.config/waybar/scripts/memory",
+        "return-type": "json",
+        "format": "{}"
     },
 
     "pulseaudio": {
@@ -87,6 +94,8 @@
     },
 
     "battery": {
+        "bat": "BAT0",
+        "adapter": "ADP1",
         "states": {
             "good": 95,
             "warning": 30,

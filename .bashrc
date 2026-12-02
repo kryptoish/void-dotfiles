@@ -7,14 +7,15 @@ case $- in
 esac
 
 # Don't put duplicate lines or lines starting with space in the history.
-HISTCONTROL=ignoreboth
+HISTCONTROL=ignoreboth:erasedups
 
 # Append to the history file, don't overwrite it
 shopt -s histappend
 
-# History length
-HISTSIZE=1000
-HISTFILESIZE=2000
+# Unlimited, timestamped history, written after every command
+HISTSIZE=-1
+HISTFILESIZE=-1
+HISTTIMEFORMAT='%F %T  '
 
 # Check window size after each command
 shopt -s checkwinsize
@@ -68,6 +69,7 @@ alias zed='flatpak run dev.zed.Zed'
 alias gst='git status'
 alias vi='nvim'
 alias vim='nvim'
+alias open='zathura --fork'
 alias fetch='fetch --shading-mode sextants'
 alias waybar-reload='setsid -f ~/.config/waybar/scripts/launch.sh >/dev/null 2>&1'
 alias xinstall='xbps-install'
@@ -107,3 +109,20 @@ fi
 # User local bin and Cargo
 export PATH="$HOME/.local/bin:$PATH"
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+
+# Save each command to ~/.bash_history immediately
+PROMPT_COMMAND="history -a${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+
+# fzf: Ctrl-R history search, Ctrl-T file picker, Alt-C cd into dir, ** <Tab> completion
+if command -v fzf >/dev/null 2>&1; then
+  export FZF_DEFAULT_COMMAND='rg --files --hidden --glob "!.git"'
+  export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+  export FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border'
+  export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:200 {}'"
+  eval "$(fzf --bash)"
+fi
+
+# ccache and parallel builds
+[ -d /usr/lib/ccache/bin ] && export PATH="/usr/lib/ccache/bin:$PATH"
+export CMAKE_BUILD_PARALLEL_LEVEL="$(nproc)"
+alias mk='make -j"$(nproc)"'

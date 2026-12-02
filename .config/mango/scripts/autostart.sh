@@ -6,6 +6,7 @@ pkill -x mako 2>/dev/null
 pkill -x swww-daemon 2>/dev/null
 pkill -x nm-applet 2>/dev/null
 pkill -x blueman-tray 2>/dev/null
+pkill -x kanshi 2>/dev/null
 
 # Unblock bluetooth if soft-blocked by hardware switch/kernel
 rfkill unblock bluetooth 2>/dev/null &
@@ -30,8 +31,16 @@ swww-daemon &
 (sleep 0.5 && ~/.config/waybar/scripts/launch.sh) &
 (sleep 1.2 && nm-applet --indicator) &
 
+# Monitor layout profiles (external monitor goes above the laptop panel)
+kanshi &
+
 # Idle power saving
 swayidle -w \
   timeout 900 'brightnessctl -s set 10%' resume 'brightnessctl -r' \
   timeout 990 'loginctl suspend' \
   before-sleep 'swaylock -c 000000 -f' &
+
+# Clipboard history (cliphist, max 50 items via ~/.config/cliphist/config; Super+V to pick)
+pkill -f 'wl-paste --type (text|image) --watch cliphist' 2>/dev/null
+wl-paste --type text --watch cliphist store &
+wl-paste --type image --watch cliphist store &
