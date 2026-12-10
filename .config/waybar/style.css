@@ -111,13 +111,11 @@ tooltip label {
 /* CPU visual graph - strictly monospaced so bar graph icons maintain uniform width and baseline */
 #cpu {
     font-family: "JetBrainsMono Nerd Font", monospace;
-    color: #9ec6eb;
 }
 
 /* RAM usage */
 #custom-memory {
     font-family: "JetBrainsMono Nerd Font", monospace;
-    color: #c8aee8;
 }
 
 /* Bluetooth States */
@@ -126,7 +124,7 @@ tooltip label {
 }
 
 #bluetooth.connected {
-    color: #5ea882;
+    color: #8cb6eb;
 }
 
 #bluetooth.disabled,
