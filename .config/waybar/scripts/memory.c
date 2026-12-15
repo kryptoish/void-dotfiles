@@ -1,3 +1,4 @@
+// Build: cc -O2 -o ~/.config/waybar/scripts/memory memory.c
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>

@@ -120,25 +120,25 @@ def main():
             continue
 
         try:
-            s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-            s.connect(sock_path)
-            s.sendall(b"watch all-clients\n")
-            buffer = ""
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+                s.connect(sock_path)
+                s.sendall(b"watch all-clients\n")
+                buffer = ""
 
-            while True:
-                chunk = s.recv(4096)
-                if not chunk:
-                    break
-                buffer += chunk.decode("utf-8", errors="replace")
-                while "\n" in buffer:
-                    line, buffer = buffer.split("\n", 1)
-                    line = line.strip()
-                    if not line:
-                        continue
-                    res = render_client_tabs(line)
-                    if res:
-                        sys.stdout.write(json.dumps(res) + "\n")
-                        sys.stdout.flush()
+                while True:
+                    chunk = s.recv(4096)
+                    if not chunk:
+                        break
+                    buffer += chunk.decode("utf-8", errors="replace")
+                    while "\n" in buffer:
+                        line, buffer = buffer.split("\n", 1)
+                        line = line.strip()
+                        if not line:
+                            continue
+                        res = render_client_tabs(line)
+                        if res:
+                            sys.stdout.write(json.dumps(res) + "\n")
+                            sys.stdout.flush()
         except Exception:
             time.sleep(1)
 

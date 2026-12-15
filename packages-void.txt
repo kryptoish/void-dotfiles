@@ -10,12 +10,16 @@ network-manager-applet
 polkit-gnome
 xdg-desktop-portal
 xdg-desktop-portal-gtk
+xdg-desktop-portal-wlr
+kanshi
+wlr-randr
 
 # File Manager & System Utilities
 Thunar
 tumbler
 gsimplecal-gtk3
 qalculate
+zathura
 papirus-icon-theme
 
 # Terminal & Editors
@@ -33,6 +37,7 @@ git
 eza
 bat
 ripgrep
+fzf
 fastfetch
 btop
 tree
@@ -43,6 +48,7 @@ wl-clipboard
 cliphist
 grim
 slurp
+hyprpicker
 brightnessctl
 
 # Audio

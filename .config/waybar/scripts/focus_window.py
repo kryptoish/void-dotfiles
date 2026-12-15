@@ -19,10 +19,9 @@ def main():
         cmd = b"dispatch focusstack\n"
 
     try:
-        s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        s.connect(sockets[0])
-        s.sendall(cmd)
-        s.close()
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+            s.connect(sockets[0])
+            s.sendall(cmd)
     except Exception:
         pass
 

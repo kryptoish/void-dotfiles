@@ -33,14 +33,7 @@ if [ -n "$force_color_prompt" ]; then
 fi
 
 if [ "$color_prompt" = yes ]; then
-  case "$TERM" in
-  xterm* | rxvt*)
-    export PS1="\[\e[1;32m\]\${VIRTUAL_ENV:+(\${VIRTUAL_ENV##*/}) }\[\e[1;33m\]\w\[\e[0m\]\n\[\e[1;36m\]❯\[\e[0m\] "
-    ;;
-  *)
-    export PS1="\[\e[1;32m\]\${VIRTUAL_ENV:+(\${VIRTUAL_ENV##*/}) }\[\e[1;33m\]\w\[\e[0m\]\n\[\e[1;36m\]❯\[\e[0m\] "
-    ;;
-  esac
+  export PS1="\[\e[1;32m\]\${VIRTUAL_ENV:+(\${VIRTUAL_ENV##*/}) }\[\e[1;33m\]\w\[\e[0m\]\n\[\e[1;36m\]❯\[\e[0m\] "
 else
   PS1='\u@\h:\w\$ '
 fi

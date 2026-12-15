@@ -34,12 +34,12 @@
     },
 
     "custom/tabs": {
-        "exec": "/home/krish/.config/waybar/scripts/workspace_tabs.py",
+        "exec": "~/.config/waybar/scripts/workspace_tabs.py",
         "return-type": "json",
         "format": "{}",
-        "on-click": "/home/krish/.config/waybar/scripts/focus_window.py next",
-        "on-click-right": "/home/krish/.config/waybar/scripts/focus_window.py prev",
-        "on-click-middle": "/home/krish/.config/waybar/scripts/focus_window.py close"
+        "on-click": "~/.config/waybar/scripts/focus_window.py next",
+        "on-click-right": "~/.config/waybar/scripts/focus_window.py prev",
+        "on-click-middle": "~/.config/waybar/scripts/focus_window.py close"
     },
 
     "cpu": {
@@ -47,11 +47,11 @@
         "format": "  {icon0}{icon1}{icon2}{icon3}{icon4}{icon5}  {usage}%",
         "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
         "tooltip": true,
-        "on-click": "/home/krish/.config/waybar/scripts/toggle_btop.sh"
+        "on-click": "~/.config/waybar/scripts/toggle_btop.sh"
     },
 
     "custom/memory": {
-        "exec": "/home/krish/.config/waybar/scripts/memory",
+        "exec": "~/.config/waybar/scripts/memory",
         "return-type": "json",
         "format": "{}"
     },
@@ -89,7 +89,7 @@
         "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
         "tooltip-format-enumerate-connected": "  {device_alias}\t{device_address}",
         "tooltip-format-enumerate-connected-battery": "  {device_alias}\t{device_address}  ({device_battery_percentage}%)",
-        "on-click": "/home/krish/.config/waybar/scripts/toggle_bluetooth.sh",
+        "on-click": "~/.config/waybar/scripts/toggle_bluetooth.sh",
         "on-click-right": "rfkill toggle bluetooth"
     },
 

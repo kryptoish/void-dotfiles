@@ -25,7 +25,7 @@ mako &
 
 # Wallpaper daemon and image
 swww-daemon &
-(sleep 0.5 && swww img /home/krish/Pictures/wallpapers/wallpaper_destruction.png --transition-type fade --transition-duration 1) &
+(sleep 0.5 && swww img "$HOME/Pictures/wallpapers/wallpaper_destruction.png" --transition-type fade --transition-duration 1) &
 
 # Status bar and tray
 (sleep 0.5 && ~/.config/waybar/scripts/launch.sh) &

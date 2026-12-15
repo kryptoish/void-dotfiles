@@ -1,0 +1,3 @@
+.config/waybar/scripts/memory
+.config/waybar/waybar.log
+__pycache__/
