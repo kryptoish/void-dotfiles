@@ -1,4 +1,4 @@
-# void-dotfiles
-Current void dotfiles
+# Void Dotfiles
+This is my current void dotfiles
 
 ![Screenshot](screenshots/dotfiles-display-latest.png)
